@@ -1,0 +1,98 @@
+[
+  {
+    "id": "A1",
+    "family": "extraction",
+    "prompt": "Here are records about people:\n- Vikram Muller, age 39, city Perth, score 91\n- Ines Kim, age 34, city Pune, score 69\n- Zoya Sharma, age 48, city Cairo, score 81\n- Peter Muller, age 59, city Oslo, score 86\n- Marco Das, age 51, city Quito, score 83\n- Zoya Kim, age 32, city Oslo, score 94\n\nReturn a JSON array containing one object for each person whose city is Oslo. Each object must have exactly these keys: \"name\", \"age\", \"city\", \"score\", with the values copied exactly from the records above. Keep the objects in the same order as the records. Reply with only the JSON array, no other text.",
+    "ground_truth": "[{\"name\": \"Peter Muller\", \"age\": 59, \"city\": \"Oslo\", \"score\": 86}, {\"name\": \"Zoya Kim\", \"age\": 32, \"city\": \"Oslo\", \"score\": 94}]"
+  },
+  {
+    "id": "A2",
+    "family": "extraction",
+    "prompt": "Here are records about people:\n- Vikram Iyer, age 43, city Quito, score 81\n- Ines Rossi, age 19, city Cairo, score 41\n- Tara Iyer, age 56, city Lima, score 99\n- Nina Novak, age 64, city Quito, score 81\n- Meera Khan, age 49, city Pune, score 75\n- Meera Das, age 63, city Pune, score 67\n\nReturn a JSON array containing one object for each person whose age is at least 25. Each object must have exactly these keys: \"name\", \"age\", \"city\", \"score\", with the values copied exactly from the records above. Keep the objects in the same order as the records. Reply with only the JSON array, no other text.",
+    "ground_truth": "[{\"name\": \"Vikram Iyer\", \"age\": 43, \"city\": \"Quito\", \"score\": 81}, {\"name\": \"Tara Iyer\", \"age\": 56, \"city\": \"Lima\", \"score\": 99}, {\"name\": \"Nina Novak\", \"age\": 64, \"city\": \"Quito\", \"score\": 81}, {\"name\": \"Meera Khan\", \"age\": 49, \"city\": \"Pune\", \"score\": 75}, {\"name\": \"Meera Das\", \"age\": 63, \"city\": \"Pune\", \"score\": 67}]"
+  },
+  {
+    "id": "A3",
+    "family": "extraction",
+    "prompt": "Here are records about people:\n- Aiko Kim, age 47, city Cairo, score 86\n- Omar Sharma, age 20, city Oslo, score 76\n- Asha Sharma, age 36, city Oslo, score 47\n- Aiko Garcia, age 48, city Pune, score 62\n- Kiran Das, age 22, city Oslo, score 82\n- Ravi Patel, age 57, city Oslo, score 40\n- Dmitri Ali, age 59, city Oslo, score 49\n- Sana Khan, age 43, city Perth, score 61\n\nReturn a JSON array containing one object for each person whose score is greater than 70. Each object must have exactly these keys: \"name\", \"age\", \"city\", \"score\", with the values copied exactly from the records above. Keep the objects in the same order as the records. Reply with only the JSON array, no other text.",
+    "ground_truth": "[{\"name\": \"Aiko Kim\", \"age\": 47, \"city\": \"Cairo\", \"score\": 86}, {\"name\": \"Omar Sharma\", \"age\": 20, \"city\": \"Oslo\", \"score\": 76}, {\"name\": \"Kiran Das\", \"age\": 22, \"city\": \"Oslo\", \"score\": 82}]"
+  },
+  {
+    "id": "A4",
+    "family": "extraction",
+    "prompt": "Here are records about people:\n- Omar Ali, age 34, city Lima, score 74\n- Nina Sharma, age 32, city Cairo, score 64\n- Sana Rossi, age 46, city Oslo, score 79\n- Lena Patel, age 22, city Perth, score 53\n- Marco Rossi, age 19, city Pune, score 83\n- Marco Sharma, age 52, city Cairo, score 77\n\nReturn a JSON array containing one object for each person whose city is Perth and whose age is at least 30. Each object must have exactly these keys: \"name\", \"age\", \"city\", \"score\", with the values copied exactly from the records above. Keep the objects in the same order as the records. Reply with only the JSON array, no other text.",
+    "ground_truth": "[]"
+  },
+  {
+    "id": "B1",
+    "family": "arithmetic",
+    "prompt": "A warehouse holds 20 crates with 17 items in each crate. 2 full crates are shipped out, and then 55 loose items arrive. How many items are in the warehouse now?\nShow brief working if you like, but end your reply with a line of the form: ANSWER: <number>",
+    "ground_truth": "361.0"
+  },
+  {
+    "id": "B2",
+    "family": "arithmetic",
+    "prompt": "A jacket is priced at $150. It is discounted by 20%, and then a sales tax of 10% is applied to the discounted price. What is the final price in dollars?\nShow brief working if you like, but end your reply with a line of the form: ANSWER: <number>",
+    "ground_truth": "132.0"
+  },
+  {
+    "id": "B3",
+    "family": "arithmetic",
+    "prompt": "A train travels at a constant 80 km/h for 4.5 hours, then a bus covers a further 40 km on the same route. What is the total distance covered in km?\nShow brief working if you like, but end your reply with a line of the form: ANSWER: <number>",
+    "ground_truth": "400.0"
+  },
+  {
+    "id": "B4",
+    "family": "arithmetic",
+    "prompt": "The numbers are 52, 52, 38, 38, 26. Compute their average, then multiply the average by 3. What is the result?\nShow brief working if you like, but end your reply with a line of the form: ANSWER: <number>",
+    "ground_truth": "123.60000000000001"
+  },
+  {
+    "id": "C1",
+    "family": "instruction",
+    "prompt": "Write exactly 3 bullet lines about model evaluation. Every line must start with '- '. The word 'dataset' must appear exactly once in your whole reply. No line may contain more than 12 words. Reply with only the 3 bullet lines.",
+    "ground_truth": "programmatic validators"
+  },
+  {
+    "id": "C2",
+    "family": "instruction",
+    "prompt": "Write exactly two sentences about evaluation tools. Use only lowercase letters (no capital letters at all). One of the sentences must contain the word 'engine'. The second sentence must end with the word 'today' (a final period after it is allowed).",
+    "ground_truth": "programmatic validators"
+  },
+  {
+    "id": "C3",
+    "family": "instruction",
+    "prompt": "Reply with a single line listing exactly 5 fruits, separated by commas, in alphabetical order. Each fruit must be a single lowercase word and no fruit may be repeated. Reply with only the list.",
+    "ground_truth": "programmatic validators"
+  },
+  {
+    "id": "C4",
+    "family": "instruction",
+    "prompt": "Summarize in one short statement how many of the 12 checks passed, assuming all of them did. Your reply must start with 'RESULT:' and end with the word 'END'. It must contain exactly one number and be at most 200 characters long.",
+    "ground_truth": "programmatic validators"
+  },
+  {
+    "id": "D1",
+    "family": "code",
+    "prompt": "Write a Python function with this exact signature:\n\n    def count_upper(s):\n\nSpecification: Return the number of uppercase letters in the string s.\n\nReply with only the function definition inside a single ```python code block. No explanation, no example calls.",
+    "ground_truth": "hidden unit tests"
+  },
+  {
+    "id": "D2",
+    "family": "code",
+    "prompt": "Write a Python function with this exact signature:\n\n    def second_largest(nums):\n\nSpecification: Return the second largest DISTINCT value in the list of numbers nums. You may assume at least two distinct values.\n\nReply with only the function definition inside a single ```python code block. No explanation, no example calls.",
+    "ground_truth": "hidden unit tests"
+  },
+  {
+    "id": "D3",
+    "family": "code",
+    "prompt": "Write a Python function with this exact signature:\n\n    def is_palindrome_word(w):\n\nSpecification: Return True if the string w reads the same forwards and backwards when only its letters are considered and case is ignored; otherwise return False.\n\nReply with only the function definition inside a single ```python code block. No explanation, no example calls.",
+    "ground_truth": "hidden unit tests"
+  },
+  {
+    "id": "D4",
+    "family": "code",
+    "prompt": "Write a Python function with this exact signature:\n\n    def merge_counts(a, b):\n\nSpecification: a and b are dicts mapping strings to integer counts. Return a NEW dict with the counts summed for keys present in either dict. Do not modify the inputs.\n\nReply with only the function definition inside a single ```python code block. No explanation, no example calls.",
+    "ground_truth": "hidden unit tests"
+  }
+]

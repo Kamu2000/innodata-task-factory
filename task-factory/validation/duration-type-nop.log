@@ -1,0 +1,228 @@
+=== duration-type / nop ===
+--- feature tests (pytest tests/test_duration_type.py) exit=1
+EEEEEEEEEEEEEEEEEEEEEEEFFFF                                              [100%]
+==================================== ERRORS ====================================
+_____________ ERROR at setup of test_convert_valid[45s-expected0] ______________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+____________ ERROR at setup of test_convert_valid[1h30m-expected1] _____________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+______________ ERROR at setup of test_convert_valid[2d-expected2] ______________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+______________ ERROR at setup of test_convert_valid[1w-expected3] ______________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+____________ ERROR at setup of test_convert_valid[500ms-expected4] _____________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_____________ ERROR at setup of test_convert_valid[90m-expected5] ______________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_____________ ERROR at setup of test_convert_valid[1.5h-expected6] _____________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+___________ ERROR at setup of test_convert_valid[1w2d12h-expected7] ____________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+____________ ERROR at setup of test_convert_valid[1h 30m-expected8] ____________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+______________ ERROR at setup of test_convert_valid[30-expected9] ______________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_____________ ERROR at setup of test_convert_valid[0s-expected10] ______________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_____________ ERROR at setup of test_convert_timedelta_passthrough _____________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_______________ ERROR at setup of test_convert_number_is_seconds _______________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+___________________ ERROR at setup of test_convert_invalid[] ___________________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_________________ ERROR at setup of test_convert_invalid[abc] __________________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+__________________ ERROR at setup of test_convert_invalid[1x] __________________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_________________ ERROR at setup of test_convert_invalid[h30m] _________________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_________________ ERROR at setup of test_convert_invalid[1h30] _________________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_________________ ERROR at setup of test_convert_invalid[-5s] __________________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+________________ ERROR at setup of test_convert_invalid[1 h x] _________________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+________________ ERROR at setup of test_convert_invalid[1.2.3h] ________________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_________________ ERROR at setup of test_convert_invalid[10y] __________________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+______________ ERROR at setup of test_error_message_shows_example ______________
+tests/test_duration_type.py:13: in dtype
+    return click.Duration()
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+=================================== FAILURES ===================================
+__________________________ test_type_name_and_metavar __________________________
+tests/test_duration_type.py:63: in test_type_name_and_metavar
+    assert click.Duration.name == "duration"
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+__________________________ test_cli_option_end_to_end __________________________
+tests/test_duration_type.py:77: in test_cli_option_end_to_end
+    @click.option("--timeout", type=click.Duration(), default="30s")
+                                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_________________________ test_cli_argument_end_to_end _________________________
+tests/test_duration_type.py:93: in test_cli_argument_end_to_end
+    @click.argument("delay", type=click.Duration())
+                                  ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+________________________ test_cli_invalid_value_errors _________________________
+tests/test_duration_type.py:104: in test_cli_invalid_value_errors
+    @click.option("--timeout", type=click.Duration())
+                                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+=========================== short test summary info ============================
+FAILED tests/test_duration_type.py::test_type_name_and_metavar - AttributeErr...
+FAILED tests/test_duration_type.py::test_cli_option_end_to_end - AttributeErr...
+FAILED tests/test_duration_type.py::test_cli_argument_end_to_end - AttributeE...
+FAILED tests/test_duration_type.py::test_cli_invalid_value_errors - Attribute...
+ERROR tests/test_duration_type.py::test_convert_valid[45s-expected0] - Attrib...
+ERROR tests/test_duration_type.py::test_convert_valid[1h30m-expected1] - Attr...
+ERROR tests/test_duration_type.py::test_convert_valid[2d-expected2] - Attribu...
+ERROR tests/test_duration_type.py::test_convert_valid[1w-expected3] - Attribu...
+ERROR tests/test_duration_type.py::test_convert_valid[500ms-expected4] - Attr...
+ERROR tests/test_duration_type.py::test_convert_valid[90m-expected5] - Attrib...
+ERROR tests/test_duration_type.py::test_convert_valid[1.5h-expected6] - Attri...
+ERROR tests/test_duration_type.py::test_convert_valid[1w2d12h-expected7] - At...
+ERROR tests/test_duration_type.py::test_convert_valid[1h 30m-expected8] - Att...
+ERROR tests/test_duration_type.py::test_convert_valid[30-expected9] - Attribu...
+ERROR tests/test_duration_type.py::test_convert_valid[0s-expected10] - Attrib...
+ERROR tests/test_duration_type.py::test_convert_timedelta_passthrough - Attri...
+ERROR tests/test_duration_type.py::test_convert_number_is_seconds - Attribute...
+ERROR tests/test_duration_type.py::test_convert_invalid[] - AttributeError: D...
+ERROR tests/test_duration_type.py::test_convert_invalid[abc] - AttributeError...
+ERROR tests/test_duration_type.py::test_convert_invalid[1x] - AttributeError:...
+ERROR tests/test_duration_type.py::test_convert_invalid[h30m] - AttributeErro...
+ERROR tests/test_duration_type.py::test_convert_invalid[1h30] - AttributeErro...
+ERROR tests/test_duration_type.py::test_convert_invalid[-5s] - AttributeError...
+ERROR tests/test_duration_type.py::test_convert_invalid[1 h x] - AttributeErr...
+ERROR tests/test_duration_type.py::test_convert_invalid[1.2.3h] - AttributeEr...
+ERROR tests/test_duration_type.py::test_convert_invalid[10y] - AttributeError...
+ERROR tests/test_duration_type.py::test_error_message_shows_example - Attribu...
+4 failed, 23 errors in 0.24s
+
+--- regression tests (pytest tests/test_types) exit=0
+....................................................................     [100%]
+68 passed in 0.18s
+

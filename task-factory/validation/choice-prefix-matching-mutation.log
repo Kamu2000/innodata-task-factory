@@ -1,0 +1,67 @@
+=== choice-prefix-matching / mutation ===
+--- feature tests (pytest tests/test_choice_prefix_matching.py) exit=1
+FF....FFF.                                                               [100%]
+=================================== FAILURES ===================================
+_______________________ test_unambiguous_prefix_resolves _______________________
+tests/test_choice_prefix_matching.py:20: in test_unambiguous_prefix_resolves
+    assert ctype.convert("app", None, None) == "apple"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:508: in convert
+    self.fail(
+src/click/types.py:222: in fail
+    raise BadParameter(message, ctx=ctx, param=param)
+E   click.exceptions.BadParameter: 'app' is not one of 'apple', 'banana', 'cherry'.
+_________________________ test_exact_match_still_wins __________________________
+tests/test_choice_prefix_matching.py:28: in test_exact_match_still_wins
+    assert ctype.convert("goph", None, None) == "gopher"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:508: in convert
+    self.fail(
+src/click/types.py:222: in fail
+    raise BadParameter(message, ctx=ctx, param=param)
+E   click.exceptions.BadParameter: 'goph' is not one of 'go', 'gopher'.
+____________________ test_case_insensitive_prefix_matching _____________________
+tests/test_choice_prefix_matching.py:66: in test_case_insensitive_prefix_matching
+    assert ctype.convert("APP", None, None) == "Apple"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:508: in convert
+    self.fail(
+src/click/types.py:222: in fail
+    raise BadParameter(message, ctx=ctx, param=param)
+E   click.exceptions.BadParameter: 'APP' is not one of 'apple', 'banana'.
+_____________________ test_case_sensitive_prefix_matching ______________________
+tests/test_choice_prefix_matching.py:72: in test_case_sensitive_prefix_matching
+    assert ctype.convert("App", None, None) == "Apple"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:508: in convert
+    self.fail(
+src/click/types.py:222: in fail
+    raise BadParameter(message, ctx=ctx, param=param)
+E   click.exceptions.BadParameter: 'App' is not one of 'Apple', 'apricot'.
+_____________________________ test_cli_end_to_end ______________________________
+tests/test_choice_prefix_matching.py:82: in test_cli_end_to_end
+    assert result.exit_code == 0
+E   assert 2 == 0
+E    +  where 2 = <Result SystemExit(2)>.exit_code
+=========================== short test summary info ============================
+FAILED tests/test_choice_prefix_matching.py::test_unambiguous_prefix_resolves
+FAILED tests/test_choice_prefix_matching.py::test_exact_match_still_wins - cl...
+FAILED tests/test_choice_prefix_matching.py::test_case_insensitive_prefix_matching
+FAILED tests/test_choice_prefix_matching.py::test_case_sensitive_prefix_matching
+FAILED tests/test_choice_prefix_matching.py::test_cli_end_to_end - assert 2 == 0
+5 failed, 5 passed in 0.13s
+
+--- regression tests (pytest tests/test_types tests/test_options.py) exit=0
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 29%]
+........................................................................ [ 38%]
+........................................................................ [ 48%]
+........................................................................ [ 58%]
+........................................................................ [ 67%]
+........................................................................ [ 77%]
+........................................................................ [ 87%]
+........................................................................ [ 96%]
+........................                                                 [100%]
+744 passed in 1.39s
+

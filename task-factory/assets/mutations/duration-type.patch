@@ -1,0 +1,13 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index fd35eb5..9350deb 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -618,7 +618,7 @@ class Duration(ParamType[timedelta]):
+     _unit_seconds = {
+         "ms": 0.001,
+         "s": 1.0,
+-        "m": 60.0,
++        "m": 6.0,
+         "h": 3600.0,
+         "d": 86400.0,
+         "w": 604800.0,

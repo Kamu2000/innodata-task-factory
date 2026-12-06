@@ -1,0 +1,71 @@
+=== toml-config-defaults / mutation ===
+--- feature tests (pytest tests/test_toml_config.py) exit=1
+F..FF...FFF                                                              [100%]
+=================================== FAILURES ===================================
+___________________________ test_defaults_from_toml ____________________________
+tests/test_toml_config.py:29: in test_defaults_from_toml
+    assert result.output == "example.org:9000\n"
+E   AssertionError: assert 'localhost:8000\n' == 'example.org:9000\n'
+E     
+E     - example.org:9000
+E     + localhost:8000
+_____________________________ test_custom_section ______________________________
+tests/test_toml_config.py:57: in test_custom_section
+    assert result.output == "9100\n"
+E   AssertionError: assert '8000\n' == '9100\n'
+E     
+E     - 9100
+E     + 8000
+__________________________ test_unknown_keys_ignored ___________________________
+tests/test_toml_config.py:65: in test_unknown_keys_ignored
+    assert result.output == "localhost:9001\n"
+E   AssertionError: assert 'localhost:8000\n' == 'localhost:9001\n'
+E     
+E     - localhost:9001
+E     ?           ^  ^
+E     + localhost:8000
+E     ?           ^  ^
+_____________________________ test_types_are_cast ______________________________
+tests/test_toml_config.py:107: in test_types_are_cast
+    assert result.output == "3 1.25 True a,b\n"
+E   AssertionError: assert '1 0.5 False \n' == '3 1.25 True a,b\n'
+E     
+E     - 3 1.25 True a,b
+E     + 1 0.5 False
+________________________ test_group_subcommand_section _________________________
+tests/test_toml_config.py:124: in test_group_subcommand_section
+    assert result.output == "9200\n"
+E   AssertionError: assert '8000\n' == '9200\n'
+E     
+E     - 9200
+E     + 8000
+___________________________ test_custom_option_name ____________________________
+tests/test_toml_config.py:137: in test_custom_option_name
+    assert result.output == "9300\n"
+E   AssertionError: assert '8000\n' == '9300\n'
+E     
+E     - 9300
+E     + 8000
+=========================== short test summary info ============================
+FAILED tests/test_toml_config.py::test_defaults_from_toml - AssertionError: a...
+FAILED tests/test_toml_config.py::test_custom_section - AssertionError: asser...
+FAILED tests/test_toml_config.py::test_unknown_keys_ignored - AssertionError:...
+FAILED tests/test_toml_config.py::test_types_are_cast - AssertionError: asser...
+FAILED tests/test_toml_config.py::test_group_subcommand_section - AssertionEr...
+FAILED tests/test_toml_config.py::test_custom_option_name - AssertionError: a...
+6 failed, 5 passed in 0.08s
+
+--- regression tests (pytest tests/test_defaults.py tests/test_options.py) exit=0
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 29%]
+........................................................................ [ 39%]
+........................................................................ [ 49%]
+........................................................................ [ 59%]
+........................................................................ [ 69%]
+........................................................................ [ 79%]
+........................................................................ [ 89%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+722 passed in 1.27s
+

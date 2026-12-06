@@ -1,0 +1,83 @@
+=== choice-prefix-matching / nop ===
+--- feature tests (pytest tests/test_choice_prefix_matching.py) exit=1
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+_______________________ test_unambiguous_prefix_resolves _______________________
+tests/test_choice_prefix_matching.py:19: in test_unambiguous_prefix_resolves
+    ctype = click.Choice(["apple", "banana", "cherry"], prefix_matching=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'prefix_matching'
+_________________________ test_exact_match_still_wins __________________________
+tests/test_choice_prefix_matching.py:26: in test_exact_match_still_wins
+    ctype = click.Choice(["go", "gopher"], prefix_matching=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'prefix_matching'
+_________________________ test_ambiguous_prefix_fails __________________________
+tests/test_choice_prefix_matching.py:32: in test_ambiguous_prefix_fails
+    ctype = click.Choice(["start", "stop", "status"], prefix_matching=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'prefix_matching'
+_____________ test_non_matching_value_fails_with_standard_message ______________
+tests/test_choice_prefix_matching.py:43: in test_non_matching_value_fails_with_standard_message
+    ctype = click.Choice(["red", "green"], prefix_matching=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'prefix_matching'
+___________________ test_prefix_matching_disabled_by_default ___________________
+tests/test_choice_prefix_matching.py:51: in test_prefix_matching_disabled_by_default
+    assert ctype.prefix_matching is False
+           ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Choice' object has no attribute 'prefix_matching'
+____________________ test_empty_value_does_not_prefix_match ____________________
+tests/test_choice_prefix_matching.py:57: in test_empty_value_does_not_prefix_match
+    ctype = click.Choice(["apple", "apricot"], prefix_matching=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'prefix_matching'
+____________________ test_case_insensitive_prefix_matching _____________________
+tests/test_choice_prefix_matching.py:63: in test_case_insensitive_prefix_matching
+    ctype = click.Choice(
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'prefix_matching'
+_____________________ test_case_sensitive_prefix_matching ______________________
+tests/test_choice_prefix_matching.py:71: in test_case_sensitive_prefix_matching
+    ctype = click.Choice(["Apple", "apricot"], prefix_matching=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'prefix_matching'
+_____________________________ test_cli_end_to_end ______________________________
+tests/test_choice_prefix_matching.py:80: in test_cli_end_to_end
+    cli = _cli(prefix_matching=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_choice_prefix_matching.py:11: in _cli
+    @click.argument("color", type=click.Choice(["red", "green", "blue"], **choice_kwargs))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'prefix_matching'
+_______________________ test_cli_ambiguous_prefix_errors _______________________
+tests/test_choice_prefix_matching.py:96: in test_cli_ambiguous_prefix_errors
+    type=click.Choice(["start", "stop"], prefix_matching=True),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'prefix_matching'
+=========================== short test summary info ============================
+FAILED tests/test_choice_prefix_matching.py::test_unambiguous_prefix_resolves
+FAILED tests/test_choice_prefix_matching.py::test_exact_match_still_wins - Ty...
+FAILED tests/test_choice_prefix_matching.py::test_ambiguous_prefix_fails - Ty...
+FAILED tests/test_choice_prefix_matching.py::test_non_matching_value_fails_with_standard_message
+FAILED tests/test_choice_prefix_matching.py::test_prefix_matching_disabled_by_default
+FAILED tests/test_choice_prefix_matching.py::test_empty_value_does_not_prefix_match
+FAILED tests/test_choice_prefix_matching.py::test_case_insensitive_prefix_matching
+FAILED tests/test_choice_prefix_matching.py::test_case_sensitive_prefix_matching
+FAILED tests/test_choice_prefix_matching.py::test_cli_end_to_end - TypeError:...
+FAILED tests/test_choice_prefix_matching.py::test_cli_ambiguous_prefix_errors
+10 failed in 0.07s
+
+--- regression tests (pytest tests/test_types tests/test_options.py) exit=0
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 29%]
+........................................................................ [ 38%]
+........................................................................ [ 48%]
+........................................................................ [ 58%]
+........................................................................ [ 67%]
+........................................................................ [ 77%]
+........................................................................ [ 87%]
+........................................................................ [ 96%]
+........................                                                 [100%]
+744 passed in 1.33s
+

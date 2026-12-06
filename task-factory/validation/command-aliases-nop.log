@@ -1,0 +1,165 @@
+=== command-aliases / nop ===
+--- feature tests (pytest tests/test_command_aliases.py) exit=1
+FFFFFFFFFFFFF                                                            [100%]
+=================================== FAILURES ===================================
+_____________________________ test_alias_dispatch ______________________________
+tests/test_command_aliases.py:39: in test_alias_dispatch
+    cli = _make_cli()
+          ^^^^^^^^^^^
+tests/test_command_aliases.py:25: in _make_cli
+    @cli.command(aliases=["srv", "s"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+__________________________ test_all_aliases_dispatch ___________________________
+tests/test_command_aliases.py:46: in test_all_aliases_dispatch
+    cli = _make_cli()
+          ^^^^^^^^^^^
+tests/test_command_aliases.py:25: in _make_cli
+    @cli.command(aliases=["srv", "s"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+______________________ test_alias_dispatch_with_arguments ______________________
+tests/test_command_aliases.py:58: in test_alias_dispatch_with_arguments
+    @cli.command(aliases=["hi"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+___________________________ test_add_command_aliases ___________________________
+tests/test_command_aliases.py:71: in test_add_command_aliases
+    cli.add_command(cmd, aliases=["dep", "d"])
+E   TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+____________________ test_get_command_unknown_returns_none _____________________
+tests/test_command_aliases.py:81: in test_get_command_unknown_returns_none
+    cli = _make_cli()
+          ^^^^^^^^^^^
+tests/test_command_aliases.py:25: in _make_cli
+    @cli.command(aliases=["srv", "s"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_________________________ test_help_lists_aliases_once _________________________
+tests/test_command_aliases.py:88: in test_help_lists_aliases_once
+    cli = _make_cli()
+          ^^^^^^^^^^^
+tests/test_command_aliases.py:25: in _make_cli
+    @cli.command(aliases=["srv", "s"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+____________________ test_help_for_alias_shows_command_help ____________________
+tests/test_command_aliases.py:99: in test_help_for_alias_shows_command_help
+    cli = _make_cli()
+          ^^^^^^^^^^^
+tests/test_command_aliases.py:25: in _make_cli
+    @cli.command(aliases=["srv", "s"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_______________________ test_completion_includes_aliases _______________________
+tests/test_command_aliases.py:106: in test_completion_includes_aliases
+    cli = _make_cli()
+          ^^^^^^^^^^^
+tests/test_command_aliases.py:25: in _make_cli
+    @cli.command(aliases=["srv", "s"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_____________________ test_completion_prefix_matches_alias _____________________
+tests/test_command_aliases.py:115: in test_completion_prefix_matches_alias
+    cli = _make_cli()
+          ^^^^^^^^^^^
+tests/test_command_aliases.py:25: in _make_cli
+    @cli.command(aliases=["srv", "s"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+___________________ test_alias_conflicting_with_command_name ___________________
+tests/test_command_aliases.py:124: in test_alias_conflicting_with_command_name
+    cli.add_command(click.Command("two"), aliases=["one"])
+E   TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+___________________ test_alias_conflicting_with_other_alias ____________________
+tests/test_command_aliases.py:129: in test_alias_conflicting_with_other_alias
+    cli.add_command(click.Command("one"), aliases=["x"])
+E   TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+_________________________ test_alias_equal_to_own_name _________________________
+tests/test_command_aliases.py:137: in test_alias_equal_to_own_name
+    cli.add_command(click.Command("one"), aliases=["one"])
+E   TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+______________________ test_unknown_command_still_errors _______________________
+tests/test_command_aliases.py:141: in test_unknown_command_still_errors
+    cli = _make_cli()
+          ^^^^^^^^^^^
+tests/test_command_aliases.py:25: in _make_cli
+    @cli.command(aliases=["srv", "s"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+=========================== short test summary info ============================
+FAILED tests/test_command_aliases.py::test_alias_dispatch - TypeError: Comman...
+FAILED tests/test_command_aliases.py::test_all_aliases_dispatch - TypeError: ...
+FAILED tests/test_command_aliases.py::test_alias_dispatch_with_arguments - Ty...
+FAILED tests/test_command_aliases.py::test_add_command_aliases - TypeError: G...
+FAILED tests/test_command_aliases.py::test_get_command_unknown_returns_none
+FAILED tests/test_command_aliases.py::test_help_lists_aliases_once - TypeErro...
+FAILED tests/test_command_aliases.py::test_help_for_alias_shows_command_help
+FAILED tests/test_command_aliases.py::test_completion_includes_aliases - Type...
+FAILED tests/test_command_aliases.py::test_completion_prefix_matches_alias - ...
+FAILED tests/test_command_aliases.py::test_alias_conflicting_with_command_name
+FAILED tests/test_command_aliases.py::test_alias_conflicting_with_other_alias
+FAILED tests/test_command_aliases.py::test_alias_equal_to_own_name - TypeErro...
+FAILED tests/test_command_aliases.py::test_unknown_command_still_errors - Typ...
+13 failed in 0.50s
+
+--- regression tests (pytest tests/test_commands.py tests/test_shell_completion.py tests/test_chain.py) exit=0
+........................................................................ [ 40%]
+........................................................................ [ 80%]
+.................................x                                       [100%]
+177 passed, 1 xfailed in 0.45s
+

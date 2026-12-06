@@ -1,0 +1,921 @@
+{
+  "started_at": "2026-12-06T14:35:54.136346+00:00",
+  "n_tasks": 16,
+  "task_ids": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+  ],
+  "reps": 2,
+  "temperature": 0.2,
+  "calls": [
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.961,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "A1",
+      "family": "extraction",
+      "rep": 1
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.623,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "A1",
+      "family": "extraction",
+      "rep": 2
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 3.644,
+      "request_id": "chatcmpl-eb8dd536c36044038203884ab7f4c298",
+      "prompt_tokens": 311,
+      "completion_tokens": 710,
+      "max_tokens_used": 1200,
+      "reply": "[{\"name\":\"Peter Muller\",\"age\":59,\"city\":\"Oslo\",\"score\":86},{\"name\":\"Zoya Kim\",\"age\":32,\"city\":\"Oslo\",\"score\":94}]",
+      "task_id": "A1",
+      "family": "extraction",
+      "rep": 1,
+      "verdict": {
+        "passed": true,
+        "detail": "exact match",
+        "canonical": "[{\"age\": 59, \"city\": \"Oslo\", \"name\": \"Peter Muller\", \"score\": 86}, {\"age\": 32, \"city\": \"Oslo\", \"name\": \"Zoya Kim\", \"score\": 94}]"
+      }
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 2.431,
+      "request_id": "chatcmpl-694da00a13524d3193e4b31a05f567d2",
+      "prompt_tokens": 311,
+      "completion_tokens": 688,
+      "max_tokens_used": 1200,
+      "reply": "[{\"name\": \"Peter Muller\", \"age\": 59, \"city\": \"Oslo\", \"score\": 86}, {\"name\": \"Zoya Kim\", \"age\": 32, \"city\": \"Oslo\", \"score\": 94}]",
+      "task_id": "A1",
+      "family": "extraction",
+      "rep": 2,
+      "verdict": {
+        "passed": true,
+        "detail": "exact match",
+        "canonical": "[{\"age\": 59, \"city\": \"Oslo\", \"name\": \"Peter Muller\", \"score\": 86}, {\"age\": 32, \"city\": \"Oslo\", \"name\": \"Zoya Kim\", \"score\": 94}]"
+      }
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.909,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "A2",
+      "family": "extraction",
+      "rep": 1
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.867,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "A2",
+      "family": "extraction",
+      "rep": 2
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 3.34,
+      "request_id": "chatcmpl-cfd92eeefa4948b2bc16bd9f76023547",
+      "prompt_tokens": 316,
+      "completion_tokens": 1100,
+      "max_tokens_used": 1200,
+      "reply": "[{\"name\":\"Vikram Iyer\",\"age\":43,\"city\":\"Quito\",\"score\":81},{\"name\":\"Tara Iyer\",\"age\":56,\"city\":\"Lima\",\"score\":99},{\"name\":\"Nina Novak\",\"age\":64,\"city\":\"Quito\",\"score\":81},{\"name\":\"Meera Khan\",\"age\":49,\"city\":\"Pune\",\"score\":75},{\"name\":\"Meera Das\",\"age\":63,\"city\":\"Pune\",\"score\":67}]",
+      "task_id": "A2",
+      "family": "extraction",
+      "rep": 1,
+      "verdict": {
+        "passed": true,
+        "detail": "exact match",
+        "canonical": "[{\"age\": 43, \"city\": \"Quito\", \"name\": \"Vikram Iyer\", \"score\": 81}, {\"age\": 56, \"city\": \"Lima\", \"name\": \"Tara Iyer\", \"score\": 99}, {\"age\": 64, \"city\": \"Quito\", \"name\": \"Nina Novak\", \"score\": 81}, {\"age\": 49, \"city\": \"Pune\", \"name\": \"Meera Khan\", \"score\": 75}, {\"age\": 63, \"city\": \"Pune\", \"name\": \"Meera Das\", \"score\": 67}]"
+      }
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 3.33,
+      "request_id": "chatcmpl-b8ead77454fb4628a3cff2a7d1b2afbb",
+      "prompt_tokens": 316,
+      "completion_tokens": 994,
+      "max_tokens_used": 1200,
+      "reply": "[{\"name\":\"Vikram Iyer\",\"age\":43,\"city\":\"Quito\",\"score\":81},{\"name\":\"Tara Iyer\",\"age\":56,\"city\":\"Lima\",\"score\":99},{\"name\":\"Nina Novak\",\"age\":64,\"city\":\"Quito\",\"score\":81},{\"name\":\"Meera Khan\",\"age\":49,\"city\":\"Pune\",\"score\":75},{\"name\":\"Meera Das\",\"age\":63,\"city\":\"Pune\",\"score\":67}]",
+      "task_id": "A2",
+      "family": "extraction",
+      "rep": 2,
+      "verdict": {
+        "passed": true,
+        "detail": "exact match",
+        "canonical": "[{\"age\": 43, \"city\": \"Quito\", \"name\": \"Vikram Iyer\", \"score\": 81}, {\"age\": 56, \"city\": \"Lima\", \"name\": \"Tara Iyer\", \"score\": 99}, {\"age\": 64, \"city\": \"Quito\", \"name\": \"Nina Novak\", \"score\": 81}, {\"age\": 49, \"city\": \"Pune\", \"name\": \"Meera Khan\", \"score\": 75}, {\"age\": 63, \"city\": \"Pune\", \"name\": \"Meera Das\", \"score\": 67}]"
+      }
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.785,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "A3",
+      "family": "extraction",
+      "rep": 1
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.749,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "A3",
+      "family": "extraction",
+      "rep": 2
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 2.746,
+      "request_id": "chatcmpl-99ffe2f71ffb47be83e1b0e602e9261b",
+      "prompt_tokens": 345,
+      "completion_tokens": 688,
+      "max_tokens_used": 1200,
+      "reply": "[{\"name\": \"Aiko Kim\", \"age\": 47, \"city\": \"Cairo\", \"score\": 86}, {\"name\": \"Omar Sharma\", \"age\": 20, \"city\": \"Oslo\", \"score\": 76}, {\"name\": \"Kiran Das\", \"age\": 22, \"city\": \"Oslo\", \"score\": 82}]",
+      "task_id": "A3",
+      "family": "extraction",
+      "rep": 1,
+      "verdict": {
+        "passed": true,
+        "detail": "exact match",
+        "canonical": "[{\"age\": 47, \"city\": \"Cairo\", \"name\": \"Aiko Kim\", \"score\": 86}, {\"age\": 20, \"city\": \"Oslo\", \"name\": \"Omar Sharma\", \"score\": 76}, {\"age\": 22, \"city\": \"Oslo\", \"name\": \"Kiran Das\", \"score\": 82}]"
+      }
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 2.41,
+      "request_id": "chatcmpl-0eea4b42854e424eae77aac756410af5",
+      "prompt_tokens": 345,
+      "completion_tokens": 651,
+      "max_tokens_used": 1200,
+      "reply": "[{\"name\": \"Aiko Kim\", \"age\": 47, \"city\": \"Cairo\", \"score\": 86}, {\"name\": \"Omar Sharma\", \"age\": 20, \"city\": \"Oslo\", \"score\": 76}, {\"name\": \"Kiran Das\", \"age\": 22, \"city\": \"Oslo\", \"score\": 82}]",
+      "task_id": "A3",
+      "family": "extraction",
+      "rep": 2,
+      "verdict": {
+        "passed": true,
+        "detail": "exact match",
+        "canonical": "[{\"age\": 47, \"city\": \"Cairo\", \"name\": \"Aiko Kim\", \"score\": 86}, {\"age\": 20, \"city\": \"Oslo\", \"name\": \"Omar Sharma\", \"score\": 76}, {\"age\": 22, \"city\": \"Oslo\", \"name\": \"Kiran Das\", \"score\": 82}]"
+      }
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.798,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "A4",
+      "family": "extraction",
+      "rep": 1
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.914,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "A4",
+      "family": "extraction",
+      "rep": 2
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 2.693,
+      "request_id": "chatcmpl-973301fd350343e38cb70690fd448ea3",
+      "prompt_tokens": 315,
+      "completion_tokens": 605,
+      "max_tokens_used": 1200,
+      "reply": "[]",
+      "task_id": "A4",
+      "family": "extraction",
+      "rep": 1,
+      "verdict": {
+        "passed": true,
+        "detail": "exact match",
+        "canonical": "[]"
+      }
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 2.25,
+      "request_id": "chatcmpl-1fc5136a1af34166939e52995e74478e",
+      "prompt_tokens": 315,
+      "completion_tokens": 633,
+      "max_tokens_used": 1200,
+      "reply": "[]",
+      "task_id": "A4",
+      "family": "extraction",
+      "rep": 2,
+      "verdict": {
+        "passed": true,
+        "detail": "exact match",
+        "canonical": "[]"
+      }
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.799,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "B1",
+      "family": "arithmetic",
+      "rep": 1
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.684,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "B1",
+      "family": "arithmetic",
+      "rep": 2
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 3.074,
+      "request_id": "chatcmpl-52ad2a11d4ee4bda9eb8a0c614ca0104",
+      "prompt_tokens": 206,
+      "completion_tokens": 717,
+      "max_tokens_used": 1200,
+      "reply": "Initial items: 20 \u00d7 17 = 340\nAfter 2 crates shipped: 340 - 34 = 306\nAfter 55 arrive: 306 + 55 = 361\nANSWER: 361",
+      "task_id": "B1",
+      "family": "arithmetic",
+      "rep": 1,
+      "verdict": {
+        "passed": true,
+        "detail": "expected 361.0 (tol 0.001), got 361.0",
+        "canonical": "361.0"
+      }
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 4.031,
+      "request_id": "chatcmpl-a0e9a29ec825486d8ead4ea46fd99a14",
+      "prompt_tokens": 206,
+      "completion_tokens": 868,
+      "max_tokens_used": 1200,
+      "reply": "Initially 20 \u00d7 17 = 340 items.\nAfter shipping 2 crates: 340 \u2212 34 = 306 items.\nAfter 55 arrive: 306 + 55 = 361 items.\nANSWER: 361",
+      "task_id": "B1",
+      "family": "arithmetic",
+      "rep": 2,
+      "verdict": {
+        "passed": true,
+        "detail": "expected 361.0 (tol 0.001), got 361.0",
+        "canonical": "361.0"
+      }
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.738,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "B2",
+      "family": "arithmetic",
+      "rep": 1
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.628,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "B2",
+      "family": "arithmetic",
+      "rep": 2
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 3.393,
+      "request_id": "chatcmpl-0f0229ddc83241a7a4cc7e3af737b6dd",
+      "prompt_tokens": 206,
+      "completion_tokens": 676,
+      "max_tokens_used": 1200,
+      "reply": "Discounted price = $150 \u00d7 0.80 = $120\nFinal price with tax = $120 \u00d7 1.10 = $132\nANSWER: 132",
+      "task_id": "B2",
+      "family": "arithmetic",
+      "rep": 1,
+      "verdict": {
+        "passed": true,
+        "detail": "expected 132.0 (tol 0.02), got 132.0",
+        "canonical": "132.0"
+      }
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 2.769,
+      "request_id": "chatcmpl-0169fd656fb040fda304b00337269c8e",
+      "prompt_tokens": 206,
+      "completion_tokens": 506,
+      "max_tokens_used": 1200,
+      "reply": "Discounted price = $150 \u00d7 0.80 = $120\nFinal price with tax = $120 \u00d7 1.10 = $132\n\nANSWER: 132",
+      "task_id": "B2",
+      "family": "arithmetic",
+      "rep": 2,
+      "verdict": {
+        "passed": true,
+        "detail": "expected 132.0 (tol 0.02), got 132.0",
+        "canonical": "132.0"
+      }
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.545,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "B3",
+      "family": "arithmetic",
+      "rep": 1
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.73,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "B3",
+      "family": "arithmetic",
+      "rep": 2
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 2.938,
+      "request_id": "chatcmpl-f5f236bb1d63495f9fffc09ca24bff3f",
+      "prompt_tokens": 207,
+      "completion_tokens": 588,
+      "max_tokens_used": 1200,
+      "reply": "Train distance = 80 km/h \u00d7 4.5 h = 360 km\nBus distance = 40 km\nTotal = 360 + 40 = 400 km\n\nANSWER: 400",
+      "task_id": "B3",
+      "family": "arithmetic",
+      "rep": 1,
+      "verdict": {
+        "passed": true,
+        "detail": "expected 400.0 (tol 0.001), got 400.0",
+        "canonical": "400.0"
+      }
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 7.797,
+      "request_id": "chatcmpl-9cb1a1977cd84e31beb0e33b1616cd8e",
+      "prompt_tokens": 207,
+      "completion_tokens": 616,
+      "max_tokens_used": 1200,
+      "reply": "Train distance = 80 \u00d7 4.5 = 360 km\nTotal distance = 360 + 40 = 400 km\nANSWER: 400",
+      "task_id": "B3",
+      "family": "arithmetic",
+      "rep": 2,
+      "verdict": {
+        "passed": true,
+        "detail": "expected 400.0 (tol 0.001), got 400.0",
+        "canonical": "400.0"
+      }
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.744,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "B4",
+      "family": "arithmetic",
+      "rep": 1
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.674,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "B4",
+      "family": "arithmetic",
+      "rep": 2
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 7.215,
+      "request_id": "chatcmpl-13c305ed02834e7aa396bd320e46cbab",
+      "prompt_tokens": 202,
+      "completion_tokens": 589,
+      "max_tokens_used": 1200,
+      "reply": "Sum = 52+52+38+38+26 = 206\nAverage = 206/5 = 41.2\n41.2 \u00d7 3 = 123.6\nANSWER: 123.6",
+      "task_id": "B4",
+      "family": "arithmetic",
+      "rep": 1,
+      "verdict": {
+        "passed": true,
+        "detail": "expected 123.60000000000001 (tol 0.02), got 123.6",
+        "canonical": "123.6"
+      }
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 2.99,
+      "request_id": "chatcmpl-251e68208a0e4c88a7d3f3bf956f8e8e",
+      "prompt_tokens": 202,
+      "completion_tokens": 674,
+      "max_tokens_used": 1200,
+      "reply": "Sum = 52+52+38+38+26 = 206\nAverage = 206/5 = 41.2\n41.2 \u00d7 3 = 123.6\nANSWER: 123.6",
+      "task_id": "B4",
+      "family": "arithmetic",
+      "rep": 2,
+      "verdict": {
+        "passed": true,
+        "detail": "expected 123.60000000000001 (tol 0.02), got 123.6",
+        "canonical": "123.6"
+      }
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.787,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "C1",
+      "family": "instruction",
+      "rep": 1
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.599,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "C1",
+      "family": "instruction",
+      "rep": 2
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 5.995,
+      "request_id": "chatcmpl-04bbf69639fe4fe698dbc00ac8e0fdf1",
+      "prompt_tokens": 194,
+      "completion_tokens": 1500,
+      "max_tokens_used": 1500,
+      "error": "empty reply on both attempts",
+      "task_id": "C1",
+      "family": "instruction",
+      "rep": 1
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 5.797,
+      "request_id": "chatcmpl-1bd48a733b6747ff838be69ea04631be",
+      "prompt_tokens": 194,
+      "completion_tokens": 1500,
+      "max_tokens_used": 1500,
+      "error": "empty reply on both attempts",
+      "task_id": "C1",
+      "family": "instruction",
+      "rep": 2
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.926,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "C2",
+      "family": "instruction",
+      "rep": 1
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.723,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "C2",
+      "family": "instruction",
+      "rep": 2
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 6.575,
+      "request_id": "chatcmpl-c6e6b4148736448d845fc2c226731b90",
+      "prompt_tokens": 194,
+      "completion_tokens": 1500,
+      "max_tokens_used": 1500,
+      "error": "empty reply on both attempts",
+      "task_id": "C2",
+      "family": "instruction",
+      "rep": 1
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 9.738,
+      "request_id": "chatcmpl-8afc3f4ebe2f4c46a0c9af7175239513",
+      "prompt_tokens": 194,
+      "completion_tokens": 1500,
+      "max_tokens_used": 1500,
+      "error": "empty reply on both attempts",
+      "task_id": "C2",
+      "family": "instruction",
+      "rep": 2
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.782,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "C3",
+      "family": "instruction",
+      "rep": 1
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.79,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "C3",
+      "family": "instruction",
+      "rep": 2
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 6.574,
+      "request_id": "chatcmpl-56a5ac52469e4a0b81e3bb94798f3c1e",
+      "prompt_tokens": 184,
+      "completion_tokens": 612,
+      "max_tokens_used": 1200,
+      "reply": "apple, banana, cherry, grape, mango",
+      "task_id": "C3",
+      "family": "instruction",
+      "rep": 1,
+      "verdict": {
+        "passed": true,
+        "detail": "all validators pass",
+        "canonical": "apple, banana, cherry, grape, mango"
+      }
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 5.933,
+      "request_id": "chatcmpl-78471294bec541758f18551b0f44575b",
+      "prompt_tokens": 184,
+      "completion_tokens": 632,
+      "max_tokens_used": 1200,
+      "reply": "apple, banana, cherry, grape, kiwi",
+      "task_id": "C3",
+      "family": "instruction",
+      "rep": 2,
+      "verdict": {
+        "passed": true,
+        "detail": "all validators pass",
+        "canonical": "apple, banana, cherry, grape, kiwi"
+      }
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.934,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "C4",
+      "family": "instruction",
+      "rep": 1
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.644,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "C4",
+      "family": "instruction",
+      "rep": 2
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 5.418,
+      "request_id": "chatcmpl-47d9cf237d2b41f18e4d3f90fdd303c7",
+      "prompt_tokens": 196,
+      "completion_tokens": 1355,
+      "max_tokens_used": 1500,
+      "reply": "RESULT: All 12 checks passed END",
+      "empty_first_attempt": true,
+      "task_id": "C4",
+      "family": "instruction",
+      "rep": 1,
+      "verdict": {
+        "passed": true,
+        "detail": "all validators pass",
+        "canonical": "RESULT: All 12 checks passed END"
+      }
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 4.385,
+      "request_id": "chatcmpl-4e332507bcbd4e75b69ee0162cda3e1e",
+      "prompt_tokens": 196,
+      "completion_tokens": 1174,
+      "max_tokens_used": 1500,
+      "reply": "RESULT: All 12 checks passed END",
+      "empty_first_attempt": true,
+      "task_id": "C4",
+      "family": "instruction",
+      "rep": 2,
+      "verdict": {
+        "passed": true,
+        "detail": "all validators pass",
+        "canonical": "RESULT: All 12 checks passed END"
+      }
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.625,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "D1",
+      "family": "code",
+      "rep": 1
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.455,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "D1",
+      "family": "code",
+      "rep": 2
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 3.299,
+      "request_id": "chatcmpl-08cb6b955e7e4a5d8fbfe0a94bf30545",
+      "prompt_tokens": 193,
+      "completion_tokens": 849,
+      "max_tokens_used": 1200,
+      "reply": "```python\ndef count_upper(s):\n    return sum(1 for c in s if c.isupper())\n```",
+      "task_id": "D1",
+      "family": "code",
+      "rep": 1,
+      "verdict": {
+        "passed": true,
+        "detail": "all hidden tests pass",
+        "canonical": "def count_upper(s):\n    return sum(1 for c in s if c.isupper())"
+      }
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 1.866,
+      "request_id": "chatcmpl-812c9d06d72a4a0e9254ad9cd12995bd",
+      "prompt_tokens": 193,
+      "completion_tokens": 396,
+      "max_tokens_used": 1200,
+      "reply": "```python\ndef count_upper(s):\n    return sum(1 for c in s if c.isupper())\n```",
+      "task_id": "D1",
+      "family": "code",
+      "rep": 2,
+      "verdict": {
+        "passed": true,
+        "detail": "all hidden tests pass",
+        "canonical": "def count_upper(s):\n    return sum(1 for c in s if c.isupper())"
+      }
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.82,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "D2",
+      "family": "code",
+      "rep": 1
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.77,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "D2",
+      "family": "code",
+      "rep": 2
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 3.872,
+      "request_id": "chatcmpl-8354a6e80661432889ca6dc123fe2241",
+      "prompt_tokens": 205,
+      "completion_tokens": 691,
+      "max_tokens_used": 1200,
+      "reply": "```python\ndef second_largest(nums):\n    uniq = set(nums)\n    uniq.remove(max(uniq))\n    return max(uniq)\n```",
+      "task_id": "D2",
+      "family": "code",
+      "rep": 1,
+      "verdict": {
+        "passed": true,
+        "detail": "all hidden tests pass",
+        "canonical": "def second_largest(nums):\n    uniq = set(nums)\n    uniq.remove(max(uniq))\n    return max(uniq)"
+      }
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 5.073,
+      "request_id": "chatcmpl-98cedaca48324820a2494cfb02f95fad",
+      "prompt_tokens": 205,
+      "completion_tokens": 648,
+      "max_tokens_used": 1200,
+      "reply": "```python\ndef second_largest(nums):\n    return sorted(set(nums))[-2]\n```",
+      "task_id": "D2",
+      "family": "code",
+      "rep": 2,
+      "verdict": {
+        "passed": true,
+        "detail": "all hidden tests pass",
+        "canonical": "def second_largest(nums):\n    return sorted(set(nums))[-2]"
+      }
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.602,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "D3",
+      "family": "code",
+      "rep": 1
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.529,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "D3",
+      "family": "code",
+      "rep": 2
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 4.727,
+      "request_id": "chatcmpl-8a10619a25d0482fa59a8c50f6a8a9f1",
+      "prompt_tokens": 211,
+      "completion_tokens": 601,
+      "max_tokens_used": 1200,
+      "reply": "```python\ndef is_palindrome_word(w):\n    filtered = ''.join(c.lower() for c in w if c.isalpha())\n    return filtered == filtered[::-1]\n```",
+      "task_id": "D3",
+      "family": "code",
+      "rep": 1,
+      "verdict": {
+        "passed": true,
+        "detail": "all hidden tests pass",
+        "canonical": "def is_palindrome_word(w):\n    filtered = ''.join(c.lower() for c in w if c.isalpha())\n    return filtered == filtered[::-1]"
+      }
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 2.694,
+      "request_id": "chatcmpl-8d41520323c84367b82b37afeea5abfc",
+      "prompt_tokens": 211,
+      "completion_tokens": 388,
+      "max_tokens_used": 1200,
+      "reply": "```python\ndef is_palindrome_word(w):\n    s = ''.join(c.lower() for c in w if c.isalpha())\n    return s == s[::-1]\n```",
+      "task_id": "D3",
+      "family": "code",
+      "rep": 2,
+      "verdict": {
+        "passed": true,
+        "detail": "all hidden tests pass",
+        "canonical": "def is_palindrome_word(w):\n    s = ''.join(c.lower() for c in w if c.isalpha())\n    return s == s[::-1]"
+      }
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.663,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "D4",
+      "family": "code",
+      "rep": 1
+    },
+    {
+      "provider": "baseten",
+      "model": "meta-models/muse-spark-open-1026",
+      "latency_s": 0.492,
+      "error": "HTTP 401: {\"error\":\"Authentication required.\"}",
+      "task_id": "D4",
+      "family": "code",
+      "rep": 2
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 5.071,
+      "request_id": "chatcmpl-355b72c2085649ef971d62e6a716afaf",
+      "prompt_tokens": 217,
+      "completion_tokens": 752,
+      "max_tokens_used": 1200,
+      "reply": "```python\ndef merge_counts(a, b):\n    result = dict(a)\n    for k, v in b.items():\n        result[k] = result.get(k, 0) + v\n    return result\n```",
+      "task_id": "D4",
+      "family": "code",
+      "rep": 1,
+      "verdict": {
+        "passed": true,
+        "detail": "all hidden tests pass",
+        "canonical": "def merge_counts(a, b):\n    result = dict(a)\n    for k, v in b.items():\n        result[k] = result.get(k, 0) + v\n    return result"
+      }
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "latency_s": 4.406,
+      "request_id": "chatcmpl-01928edab1eb43b7be87f8f95d8e1c9a",
+      "prompt_tokens": 217,
+      "completion_tokens": 647,
+      "max_tokens_used": 1200,
+      "reply": "```python\ndef merge_counts(a, b):\n    result = dict(a)\n    for k, v in b.items():\n        result[k] = result.get(k, 0) + v\n    return result\n```",
+      "task_id": "D4",
+      "family": "code",
+      "rep": 2,
+      "verdict": {
+        "passed": true,
+        "detail": "all hidden tests pass",
+        "canonical": "def merge_counts(a, b):\n    result = dict(a)\n    for k, v in b.items():\n        result[k] = result.get(k, 0) + v\n    return result"
+      }
+    }
+  ],
+  "finished_at": "2026-12-06T14:39:05.656014+00:00",
+  "summary": {
+    "providers": {
+      "baseten": {
+        "calls": 32,
+        "errors": 32,
+        "scored": 0,
+        "passes": 0,
+        "pass_rate": null,
+        "mean_latency_s": null,
+        "mean_completion_tokens": null,
+        "total_tokens": 0,
+        "self_consistency": null,
+        "self_consistency_n": 0
+      },
+      "fireworks": {
+        "calls": 32,
+        "errors": 4,
+        "scored": 28,
+        "passes": 28,
+        "pass_rate": 1.0,
+        "mean_latency_s": 3.94,
+        "mean_completion_tokens": 716,
+        "total_tokens": 26676,
+        "self_consistency": 0.7857,
+        "self_consistency_n": 14
+      }
+    },
+    "families": {
+      "arithmetic": {
+        "fireworks": 1.0
+      },
+      "code": {
+        "fireworks": 1.0
+      },
+      "extraction": {
+        "fireworks": 1.0
+      },
+      "instruction": {
+        "fireworks": 1.0
+      }
+    },
+    "cross_provider": {
+      "answer_agreement": null,
+      "answer_agreement_n": 0,
+      "verdict_agreement": null,
+      "verdict_agreement_n": 0
+    }
+  }
+}

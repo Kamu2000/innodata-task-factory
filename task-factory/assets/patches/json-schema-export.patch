@@ -1,0 +1,213 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..0006987 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -67,6 +67,7 @@ from .types import STRING as STRING
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
++from .jsonschema import to_json_schema as to_json_schema
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+diff --git a/src/click/jsonschema.py b/src/click/jsonschema.py
+new file mode 100644
+index 0000000..1289054
+--- /dev/null
++++ b/src/click/jsonschema.py
+@@ -0,0 +1,195 @@
++"""Export the structure of a Click CLI as a JSON Schema document.
++
++This module is not imported by default, use
++``from click.jsonschema import to_json_schema`` or the re-exported
++``click.to_json_schema``.
++"""
++
++from __future__ import annotations
++
++import enum
++import typing as t
++
++from .core import Argument
++from .core import Command
++from .core import Group
++from .core import Option
++from .core import Parameter
++from .types import BoolParamType
++from .types import Choice
++from .types import DateTime
++from .types import File
++from .types import FloatParamType
++from .types import IntParamType
++from .types import Path
++from .types import Tuple
++from .types import UUIDParameterType
++
++SCHEMA_DIALECT = "https://json-schema.org/draft/2020-12/schema"
++
++
++def _json_default(value: t.Any) -> t.Any:
++    """Return a JSON-serializable representation of a default value, or
++    the ``_MISSING`` sentinel if it should be omitted."""
++    if value is None or isinstance(value, (str, int, float, bool)):
++        return value
++
++    if isinstance(value, (list, tuple)):
++        return [_json_default(item) for item in value]
++
++    if isinstance(value, enum.Enum):
++        return value.name
++
++    return _MISSING
++
++
++class _Missing:
++    pass
++
++
++_MISSING = _Missing()
++
++
++def _type_schema(param_type: t.Any) -> dict[str, t.Any]:
++    """Map a Click parameter type to a JSON Schema fragment."""
++    if isinstance(param_type, Choice):
++        return {
++            "type": "string",
++            "enum": [
++                choice.name if isinstance(choice, enum.Enum) else choice
++                for choice in param_type.choices
++            ],
++        }
++
++    if isinstance(param_type, BoolParamType):
++        return {"type": "boolean"}
++
++    if isinstance(param_type, IntParamType):
++        schema: dict[str, t.Any] = {"type": "integer"}
++    elif isinstance(param_type, FloatParamType):
++        schema = {"type": "number"}
++    elif isinstance(param_type, DateTime):
++        return {"type": "string", "format": "date-time"}
++    elif isinstance(param_type, UUIDParameterType):
++        return {"type": "string", "format": "uuid"}
++    elif isinstance(param_type, (Path, File)):
++        return {"type": "string"}
++    elif isinstance(param_type, Tuple):
++        return {
++            "type": "array",
++            "items": [_type_schema(sub) for sub in param_type.types],
++            "minItems": len(param_type.types),
++            "maxItems": len(param_type.types),
++        }
++    else:
++        return {"type": "string"}
++
++    # Range types carry min/max bounds.
++    minimum = getattr(param_type, "min", None)
++    maximum = getattr(param_type, "max", None)
++
++    if minimum is not None:
++        schema["minimum"] = minimum
++
++    if maximum is not None:
++        schema["maximum"] = maximum
++
++    return schema
++
++
++def _param_schema(param: Parameter) -> dict[str, t.Any]:
++    schema = _type_schema(param.type)
++    schema["title"] = param.name
++    schema["x-cli-param"] = param.param_type_name
++    schema["x-cli-type"] = param.type.name
++
++    if isinstance(param, Option):
++        schema["x-cli-flags"] = [*param.opts, *param.secondary_opts]
++
++    if isinstance(param, Argument) and param.nargs != 1:
++        schema = {
++            "type": "array",
++            "items": schema,
++            "title": param.name,
++            "x-cli-param": param.param_type_name,
++            "x-cli-type": param.type.name,
++        }
++
++    if param.multiple:
++        schema = {
++            "type": "array",
++            "items": schema,
++            "title": param.name,
++            "x-cli-param": param.param_type_name,
++            "x-cli-type": param.type.name,
++        }
++
++    if param.help:
++        schema["description"] = param.help
++
++    if getattr(param, "hidden", False):
++        schema["x-cli-hidden"] = True
++
++    default = _json_default(param.default)
++
++    if default is not _MISSING and not callable(param.default):
++        schema["default"] = default
++
++    return schema
++
++
++def _command_schema(command: Command, *, top_level: bool) -> dict[str, t.Any]:
++    schema: dict[str, t.Any] = {}
++
++    if top_level:
++        schema["$schema"] = SCHEMA_DIALECT
++
++    schema["title"] = command.name or ""
++    schema["type"] = "object"
++    schema["x-cli-kind"] = "group" if isinstance(command, Group) else "command"
++
++    if command.help:
++        schema["description"] = command.help.strip()
++
++    properties: dict[str, t.Any] = {}
++    required: list[str] = []
++
++    for param in command.params:
++        if param.name is None:
++            continue
++
++        properties[param.name] = _param_schema(param)
++
++        if param.required:
++            required.append(param.name)
++
++    schema["properties"] = properties
++    schema["required"] = required
++    schema["additionalProperties"] = False
++
++    if isinstance(command, Group):
++        schema["commands"] = {
++            name: _command_schema(command.commands[name], top_level=False)
++            for name in sorted(command.commands)
++        }
++
++    return schema
++
++
++def to_json_schema(command: Command) -> dict[str, t.Any]:
++    """Describe a Click command or group as a JSON Schema document.
++
++    The document uses JSON Schema draft 2020-12 for the parameter
++    values: the top level is an object whose properties are the
++    command's parameters, with ``required`` listing the parameters that
++    must be given. Click-specific facts that JSON Schema cannot express
++    are carried in ``x-cli-*`` extension keys. For a group, each
++    subcommand is described recursively under the ``commands`` key,
++    keyed by subcommand name.
++
++    :param command: The :class:`click.Command` or :class:`click.Group`
++        to describe.
++
++    .. versionadded:: 8.6
++    """
++    return _command_schema(command, top_level=True)

@@ -1,0 +1,128 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..fd35eb5 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -7,8 +7,10 @@ import os
+ import stat
+ import sys
+ import typing as t
++import re
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -590,6 +592,100 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++class Duration(ParamType[timedelta]):
++    """The Duration type converts strings such as ``"1h30m"``, ``"45s"``,
++    ``"2d"``, or ``"1w2d12h"`` into :class:`datetime.timedelta` objects.
++
++    A duration string is one or more ``<number><unit>`` components, where
++    the number may be a float and the unit is one of:
++
++    - ``ms``: milliseconds
++    - ``s``: seconds
++    - ``m``: minutes
++    - ``h``: hours
++    - ``d``: days
++    - ``w``: weeks
++
++    A bare number without a unit is interpreted as seconds. Components
++    may be separated by whitespace. Anything else is rejected with an
++    error explaining the expected format.
++
++    .. versionadded:: 8.6
++    """
++
++    name = "duration"
++
++    _unit_seconds = {
++        "ms": 0.001,
++        "s": 1.0,
++        "m": 60.0,
++        "h": 3600.0,
++        "d": 86400.0,
++        "w": 604800.0,
++    }
++
++    _component_re = re.compile(r"(\d+(?:\.\d+)?)(ms|s|m|h|d|w)")
++    _bare_number_re = re.compile(r"\d+(?:\.\d+)?")
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            return value
++
++        if isinstance(value, (int, float)):
++            return timedelta(seconds=value)
++
++        if not isinstance(value, str):
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        text = value.strip()
++
++        if not text:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        # A bare number on its own is a number of seconds.
++        if self._bare_number_re.fullmatch(text):
++            return timedelta(seconds=float(text))
++
++        total_seconds = 0.0
++        pos = 0
++
++        while pos < len(text):
++            match = self._component_re.match(text, pos)
++
++            if match is None:
++                self.fail(
++                    _(
++                        "{value!r} is not a valid duration. Use one or more"
++                        " '<number><unit>' components such as '45s',"
++                        " '1h30m', or '2d' (units: ms, s, m, h, d, w)."
++                    ).format(value=value),
++                    param,
++                    ctx,
++                )
++
++            number, unit = match.groups()
++            total_seconds += float(number) * self._unit_seconds[unit]
++            pos = match.end()
++
++            while pos < len(text) and text[pos].isspace():
++                pos += 1
++
++        return timedelta(seconds=total_seconds)
++
++    def __repr__(self) -> str:
++        return "Duration"
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):

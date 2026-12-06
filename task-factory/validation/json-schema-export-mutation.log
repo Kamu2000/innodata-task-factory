@@ -1,0 +1,16 @@
+=== json-schema-export / mutation ===
+--- feature tests (pytest tests/test_json_schema_export.py) exit=1
+F.........                                                               [100%]
+=================================== FAILURES ===================================
+_____________________________ test_top_level_shape _____________________________
+tests/test_json_schema_export.py:37: in test_top_level_shape
+    assert schema["additionalProperties"] is False
+E   assert True is False
+=========================== short test summary info ============================
+FAILED tests/test_json_schema_export.py::test_top_level_shape - assert True i...
+1 failed, 9 passed in 0.05s
+
+--- regression tests (pytest tests/test_info_dict.py tests/test_imports.py) exit=0
+.......................................                                  [100%]
+39 passed in 0.13s
+

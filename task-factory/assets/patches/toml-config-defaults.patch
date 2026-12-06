@@ -1,0 +1,125 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..45f8ff1 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -26,6 +26,7 @@ from .decorators import option as option
+ from .decorators import pass_context as pass_context
+ from .decorators import pass_obj as pass_obj
+ from .decorators import password_option as password_option
++from .decorators import toml_config_option as toml_config_option
+ from .decorators import version_option as version_option
+ from .exceptions import Abort as Abort
+ from .exceptions import BadArgumentUsage as BadArgumentUsage
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..7531a4c 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -11,7 +11,9 @@ from .core import Context
+ from .core import Group
+ from .core import Option
+ from .core import Parameter
++from .exceptions import BadParameter
+ from .globals import get_current_context
++from .types import Path
+ from .utils import echo
+ 
+ if t.TYPE_CHECKING:
+@@ -623,3 +625,98 @@ def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     kwargs.setdefault("callback", show_help)
+ 
+     return option(*param_decls, **kwargs)
++
++
++def toml_config_option(
++    *param_decls: str, section: str | None = None, **kwargs: t.Any
++) -> t.Callable[[FC], FC]:
++    """An option that reads default values for a command's other options
++    from a TOML file.
++
++    The option defaults to ``--config`` and takes the path of a TOML
++    file. Values are read from the table named after the command (for
++    example ``[serve]`` for a command called ``serve``), or from the
++    table given by ``section``. Keys in the table that match the names
++    of the command's other parameters become their defaults; values
++    given explicitly on the command line still win, and keys that do
++    not match a parameter are ignored.
++
++    Example::
++
++        @click.command()
++        @click.toml_config_option()
++        @click.option("--port", default=8000, type=int)
++        def serve(port):
++            ...
++
++    With a file ``config.toml`` containing::
++
++        [serve]
++        port = 9000
++
++    running ``serve --config config.toml`` uses port 9000, while
++    ``serve --config config.toml --port 7000`` uses 7000.
++
++    :param param_decls: One or more option names. Defaults to the
++        single value ``"--config"``.
++    :param section: The TOML table to read. Defaults to the name the
++        command was invoked as.
++    :param kwargs: Extra arguments are passed to :func:`option`. The
++        ``callback``, ``is_eager``, and ``expose_value`` arguments are
++        managed by this decorator and must not be given.
++
++    .. versionadded:: 8.6
++    """
++
++    def load_config(ctx: Context, param: Parameter, value: str | None) -> None:
++        if not value:
++            return
++
++        import tomllib
++
++        try:
++            with open(value, "rb") as f:
++                data = tomllib.load(f)
++        except (OSError, tomllib.TOMLDecodeError) as e:
++            raise BadParameter(
++                _("Could not read TOML config file {path!r}: {error}").format(
++                    path=value, error=e
++                ),
++                ctx=ctx,
++                param=param,
++            ) from e
++
++        table_name = section if section is not None else ctx.info_name
++        table = data.get(table_name, {}) if table_name else {}
++
++        if not isinstance(table, dict):
++            raise BadParameter(
++                _("Section {section!r} in {path!r} is not a TOML table.").format(
++                    section=table_name, path=value
++                ),
++                ctx=ctx,
++                param=param,
++            )
++
++        valid_names = {p.name for p in ctx.command.params}
++        defaults = {k: v for k, v in table.items() if k in valid_names}
++
++        if defaults:
++            if ctx.default_map is None:
++                ctx.default_map = {}
++
++            for key, val in defaults.items():
++                ctx.default_map.setdefault(key, val)
++
++    if not param_decls:
++        param_decls = ("--config",)
++
++    kwargs.setdefault("type", Path(exists=True, dir_okay=False))
++    kwargs.setdefault("is_eager", True)
++    kwargs.setdefault("expose_value", False)
++    kwargs.setdefault(
++        "help", _("Path to a TOML file with default values for this command.")
++    )
++    kwargs["callback"] = load_config
++
++    return option(*param_decls, **kwargs)

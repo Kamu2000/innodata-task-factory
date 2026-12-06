@@ -1,0 +1,130 @@
+=== toml-config-defaults / nop ===
+--- feature tests (pytest tests/test_toml_config.py) exit=1
+FFFFFFFFFFF                                                              [100%]
+=================================== FAILURES ===================================
+___________________________ test_defaults_from_toml ____________________________
+tests/test_toml_config.py:25: in test_defaults_from_toml
+    cli = _serve_cli()
+          ^^^^^^^^^^^^
+tests/test_toml_config.py:15: in _serve_cli
+    @click.toml_config_option()
+     ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: toml_config_option
+________________________ test_cli_value_overrides_toml _________________________
+tests/test_toml_config.py:33: in test_cli_value_overrides_toml
+    cli = _serve_cli()
+          ^^^^^^^^^^^^
+tests/test_toml_config.py:15: in _serve_cli
+    @click.toml_config_option()
+     ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: toml_config_option
+_____________________ test_no_config_uses_option_defaults ______________________
+tests/test_toml_config.py:41: in test_no_config_uses_option_defaults
+    cli = _serve_cli()
+          ^^^^^^^^^^^^
+tests/test_toml_config.py:15: in _serve_cli
+    @click.toml_config_option()
+     ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: toml_config_option
+_____________________________ test_custom_section ______________________________
+tests/test_toml_config.py:49: in test_custom_section
+    @click.toml_config_option(section="server")
+     ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: toml_config_option
+__________________________ test_unknown_keys_ignored ___________________________
+tests/test_toml_config.py:61: in test_unknown_keys_ignored
+    cli = _serve_cli()
+          ^^^^^^^^^^^^
+tests/test_toml_config.py:15: in _serve_cli
+    @click.toml_config_option()
+     ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: toml_config_option
+_____________________ test_missing_section_is_not_an_error _____________________
+tests/test_toml_config.py:69: in test_missing_section_is_not_an_error
+    cli = _serve_cli()
+          ^^^^^^^^^^^^
+tests/test_toml_config.py:15: in _serve_cli
+    @click.toml_config_option()
+     ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: toml_config_option
+___________________________ test_missing_file_errors ___________________________
+tests/test_toml_config.py:77: in test_missing_file_errors
+    cli = _serve_cli()
+          ^^^^^^^^^^^^
+tests/test_toml_config.py:15: in _serve_cli
+    @click.toml_config_option()
+     ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: toml_config_option
+__________________________ test_malformed_toml_errors __________________________
+tests/test_toml_config.py:84: in test_malformed_toml_errors
+    cli = _serve_cli()
+          ^^^^^^^^^^^^
+tests/test_toml_config.py:15: in _serve_cli
+    @click.toml_config_option()
+     ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: toml_config_option
+_____________________________ test_types_are_cast ______________________________
+tests/test_toml_config.py:93: in test_types_are_cast
+    @click.toml_config_option()
+     ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: toml_config_option
+________________________ test_group_subcommand_section _________________________
+tests/test_toml_config.py:116: in test_group_subcommand_section
+    @click.toml_config_option()
+     ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: toml_config_option
+___________________________ test_custom_option_name ____________________________
+tests/test_toml_config.py:129: in test_custom_option_name
+    @click.toml_config_option("--settings")
+     ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: toml_config_option
+=========================== short test summary info ============================
+FAILED tests/test_toml_config.py::test_defaults_from_toml - AttributeError: t...
+FAILED tests/test_toml_config.py::test_cli_value_overrides_toml - AttributeEr...
+FAILED tests/test_toml_config.py::test_no_config_uses_option_defaults - Attri...
+FAILED tests/test_toml_config.py::test_custom_section - AttributeError: toml_...
+FAILED tests/test_toml_config.py::test_unknown_keys_ignored - AttributeError:...
+FAILED tests/test_toml_config.py::test_missing_section_is_not_an_error - Attr...
+FAILED tests/test_toml_config.py::test_missing_file_errors - AttributeError: ...
+FAILED tests/test_toml_config.py::test_malformed_toml_errors - AttributeError...
+FAILED tests/test_toml_config.py::test_types_are_cast - AttributeError: toml_...
+FAILED tests/test_toml_config.py::test_group_subcommand_section - AttributeEr...
+FAILED tests/test_toml_config.py::test_custom_option_name - AttributeError: t...
+11 failed in 0.12s
+
+--- regression tests (pytest tests/test_defaults.py tests/test_options.py) exit=0
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 29%]
+........................................................................ [ 39%]
+........................................................................ [ 49%]
+........................................................................ [ 59%]
+........................................................................ [ 69%]
+........................................................................ [ 79%]
+........................................................................ [ 89%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+722 passed in 1.28s
+

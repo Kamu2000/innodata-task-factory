@@ -1,0 +1,23 @@
+=== json-schema-export / nop ===
+--- feature tests (pytest tests/test_json_schema_export.py) exit=2
+
+==================================== ERRORS ====================================
+______________ ERROR collecting tests/test_json_schema_export.py _______________
+ImportError while importing test module '/tmp/task-factory-validate-oi0urdys/json-schema-export-nop/tests/test_json_schema_export.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_json_schema_export.py:6: in <module>
+    from click.jsonschema import to_json_schema
+E   ModuleNotFoundError: No module named 'click.jsonschema'
+=========================== short test summary info ============================
+ERROR tests/test_json_schema_export.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.11s
+
+--- regression tests (pytest tests/test_info_dict.py tests/test_imports.py) exit=0
+.......................................                                  [100%]
+39 passed in 0.14s
+

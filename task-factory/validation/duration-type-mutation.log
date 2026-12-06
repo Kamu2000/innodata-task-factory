@@ -1,0 +1,40 @@
+=== duration-type / mutation ===
+--- feature tests (pytest tests/test_duration_type.py) exit=1
+.F...F..F...............F..                                              [100%]
+=================================== FAILURES ===================================
+_____________________ test_convert_valid[1h30m-expected1] ______________________
+tests/test_duration_type.py:33: in test_convert_valid
+    assert dtype.convert(raw, None, None) == expected
+E   AssertionError: assert datetime.timedelta(seconds=3780) == datetime.timedelta(seconds=5400)
+E    +  where datetime.timedelta(seconds=3780) = convert('1h30m', None, None)
+E    +    where convert = Duration.convert
+______________________ test_convert_valid[90m-expected5] _______________________
+tests/test_duration_type.py:33: in test_convert_valid
+    assert dtype.convert(raw, None, None) == expected
+E   AssertionError: assert datetime.timedelta(seconds=540) == datetime.timedelta(seconds=5400)
+E    +  where datetime.timedelta(seconds=540) = convert('90m', None, None)
+E    +    where convert = Duration.convert
+_____________________ test_convert_valid[1h 30m-expected8] _____________________
+tests/test_duration_type.py:33: in test_convert_valid
+    assert dtype.convert(raw, None, None) == expected
+E   AssertionError: assert datetime.timedelta(seconds=3780) == datetime.timedelta(seconds=5400)
+E    +  where datetime.timedelta(seconds=3780) = convert('1h 30m', None, None)
+E    +    where convert = Duration.convert
+__________________________ test_cli_option_end_to_end __________________________
+tests/test_duration_type.py:84: in test_cli_option_end_to_end
+    assert result.output == "90.0\n"
+E   AssertionError: assert '36.0\n' == '90.0\n'
+E     
+E     - 90.0
+E     + 36.0
+=========================== short test summary info ============================
+FAILED tests/test_duration_type.py::test_convert_valid[1h30m-expected1] - Ass...
+FAILED tests/test_duration_type.py::test_convert_valid[90m-expected5] - Asser...
+FAILED tests/test_duration_type.py::test_convert_valid[1h 30m-expected8] - As...
+FAILED tests/test_duration_type.py::test_cli_option_end_to_end - AssertionErr...
+4 failed, 23 passed in 0.07s
+
+--- regression tests (pytest tests/test_types) exit=0
+....................................................................     [100%]
+68 passed in 0.18s
+

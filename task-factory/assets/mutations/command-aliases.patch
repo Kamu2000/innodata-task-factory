@@ -1,0 +1,13 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index 3ea0caa..a9519e6 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1994,7 +1994,7 @@ class Group(Command):
+         cmd = self.commands.get(cmd_name)
+ 
+         if cmd is None:
+-            canonical = self._command_aliases.get(cmd_name)
++            canonical = self._command_aliases.get(f'mutated-{cmd_name}')
+ 
+             if canonical is not None:
+                 cmd = self.commands.get(canonical)

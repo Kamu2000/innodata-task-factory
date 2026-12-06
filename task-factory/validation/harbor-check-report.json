@@ -1,0 +1,10 @@
+{
+  "results": [
+    {
+      "checks": {},
+      "cost_usd": null,
+      "task_name": "duration-type",
+      "error": "Check trial failed with FileNotFoundError: [Errno 2] No such file or directory: 'docker'\nTrial artifacts: jobs/2026-12-06__15-10-07/check-duration-type__3gEWXfa"
+    }
+  ]
+}

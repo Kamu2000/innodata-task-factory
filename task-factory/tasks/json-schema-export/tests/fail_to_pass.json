@@ -1,0 +1,12 @@
+[
+  "tests/test_json_schema_export.py::test_callable_default_omitted",
+  "tests/test_json_schema_export.py::test_datetime_and_uuid_formats",
+  "tests/test_json_schema_export.py::test_document_is_json_serializable",
+  "tests/test_json_schema_export.py::test_multiple_option_is_array",
+  "tests/test_json_schema_export.py::test_nested_groups_recurse",
+  "tests/test_json_schema_export.py::test_plain_command_has_no_commands_key",
+  "tests/test_json_schema_export.py::test_range_bounds",
+  "tests/test_json_schema_export.py::test_required_list",
+  "tests/test_json_schema_export.py::test_subcommand_parameters",
+  "tests/test_json_schema_export.py::test_top_level_shape"
+]

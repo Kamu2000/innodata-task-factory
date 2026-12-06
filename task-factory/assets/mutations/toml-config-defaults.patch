@@ -1,0 +1,13 @@
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 7531a4c..e737cb7 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -706,7 +706,7 @@ def toml_config_option(
+                 ctx.default_map = {}
+ 
+             for key, val in defaults.items():
+-                ctx.default_map.setdefault(key, val)
++                ctx.default_map[key.upper()] = val
+ 
+     if not param_decls:
+         param_decls = ("--config",)

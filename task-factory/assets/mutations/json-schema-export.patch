@@ -1,0 +1,13 @@
+diff --git a/src/click/jsonschema.py b/src/click/jsonschema.py
+index 1289054..406c407 100644
+--- a/src/click/jsonschema.py
++++ b/src/click/jsonschema.py
+@@ -165,7 +165,7 @@ def _command_schema(command: Command, *, top_level: bool) -> dict[str, t.Any]:
+ 
+     schema["properties"] = properties
+     schema["required"] = required
+-    schema["additionalProperties"] = False
++    schema["additionalProperties"] = True
+ 
+     if isinstance(command, Group):
+         schema["commands"] = {

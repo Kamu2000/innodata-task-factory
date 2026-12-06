@@ -1,0 +1,31 @@
+schema_version = "1.0"
+
+[task]
+name = "framiq/click-toml-config-defaults"
+version = "1.0.0"
+description = "Add click.toml_config_option, an eager option that fills option defaults from a TOML file section per command."
+authors = [{ name = "Kai (Muse Spark) for Kamlesh Thakur" }]
+keywords = ["click", "feature-development", "configuration", "decorators", "defaults", "toml"]
+
+[metadata]
+difficulty = "medium"
+category = "feature-development"
+tags = ["click", "feature-development", "configuration", "decorators", "defaults", "toml"]
+repository = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+factory_task = "toml-config-defaults"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+allow_internet = true

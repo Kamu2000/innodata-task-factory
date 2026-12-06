@@ -1,0 +1,13 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index 4dc140f..2cba67e 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -488,7 +488,7 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+                 if normalized.startswith(normed_value)
+             ]
+ 
+-            if len(prefix_matches) == 1:
++            if len(prefix_matches) == 1 and False:
+                 return prefix_matches[0][0]
+ 
+             if len(prefix_matches) > 1:

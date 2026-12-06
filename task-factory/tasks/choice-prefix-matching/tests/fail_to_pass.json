@@ -1,0 +1,12 @@
+[
+  "tests/test_choice_prefix_matching.py::test_ambiguous_prefix_fails",
+  "tests/test_choice_prefix_matching.py::test_case_insensitive_prefix_matching",
+  "tests/test_choice_prefix_matching.py::test_case_sensitive_prefix_matching",
+  "tests/test_choice_prefix_matching.py::test_cli_ambiguous_prefix_errors",
+  "tests/test_choice_prefix_matching.py::test_cli_end_to_end",
+  "tests/test_choice_prefix_matching.py::test_empty_value_does_not_prefix_match",
+  "tests/test_choice_prefix_matching.py::test_exact_match_still_wins",
+  "tests/test_choice_prefix_matching.py::test_non_matching_value_fails_with_standard_message",
+  "tests/test_choice_prefix_matching.py::test_prefix_matching_disabled_by_default",
+  "tests/test_choice_prefix_matching.py::test_unambiguous_prefix_resolves"
+]
