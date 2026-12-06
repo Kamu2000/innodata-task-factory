@@ -89,10 +89,12 @@ documented in the receipt, not hidden.
 
 **Links:**
 
-- Code repository: <REPO LINK>
-- Demo / results receipt: <LINK TO results/receipt.json + REPORT.md>
+- Code repository: https://github.com/Kamu2000/innodata-task-factory
+- Demo video: https://github.com/Kamu2000/innodata-task-factory/blob/main/demo-video.mp4
+- Solution deck: https://github.com/Kamu2000/innodata-task-factory/blob/main/solution-deck.pdf
+- Demo / results receipt: https://github.com/Kamu2000/innodata-task-factory/tree/main/results
 - Prior-work evidence (2026-10-29 cross-provider benchmark):
-  <LINK TO benchmark-matrix-b-results-2026-10-29.md>
+  https://github.com/Kamu2000/innodata-task-factory/blob/main/evidence/benchmark-matrix-b-results-2026-10-29.md
 
 ---
 

@@ -155,11 +155,11 @@ FAILED tests/test_command_aliases.py::test_alias_conflicting_with_command_name
 FAILED tests/test_command_aliases.py::test_alias_conflicting_with_other_alias
 FAILED tests/test_command_aliases.py::test_alias_equal_to_own_name - TypeErro...
 FAILED tests/test_command_aliases.py::test_unknown_command_still_errors - Typ...
-13 failed in 0.50s
+13 failed in 1.39s
 
 --- regression tests (pytest tests/test_commands.py tests/test_shell_completion.py tests/test_chain.py) exit=0
 ........................................................................ [ 40%]
 ........................................................................ [ 80%]
 .................................x                                       [100%]
-177 passed, 1 xfailed in 0.45s
+177 passed, 1 xfailed in 1.28s
 

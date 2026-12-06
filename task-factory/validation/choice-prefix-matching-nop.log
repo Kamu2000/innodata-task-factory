@@ -65,7 +65,7 @@ FAILED tests/test_choice_prefix_matching.py::test_case_insensitive_prefix_matchi
 FAILED tests/test_choice_prefix_matching.py::test_case_sensitive_prefix_matching
 FAILED tests/test_choice_prefix_matching.py::test_cli_end_to_end - TypeError:...
 FAILED tests/test_choice_prefix_matching.py::test_cli_ambiguous_prefix_errors
-10 failed in 0.07s
+10 failed in 0.09s
 
 --- regression tests (pytest tests/test_types tests/test_options.py) exit=0
 ........................................................................ [  9%]
@@ -79,5 +79,5 @@ FAILED tests/test_choice_prefix_matching.py::test_cli_ambiguous_prefix_errors
 ........................................................................ [ 87%]
 ........................................................................ [ 96%]
 ........................                                                 [100%]
-744 passed in 1.33s
+744 passed in 2.37s
 

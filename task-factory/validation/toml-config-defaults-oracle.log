@@ -1,7 +1,7 @@
 === toml-config-defaults / oracle ===
 --- feature tests (pytest tests/test_toml_config.py) exit=0
 ...........                                                              [100%]
-11 passed in 0.05s
+11 passed in 0.08s
 
 --- regression tests (pytest tests/test_defaults.py tests/test_options.py) exit=0
 ........................................................................ [  9%]
@@ -15,5 +15,5 @@
 ........................................................................ [ 89%]
 ........................................................................ [ 99%]
 ..                                                                       [100%]
-722 passed in 1.35s
+722 passed in 1.85s
 

@@ -1,9 +1,9 @@
 === json-schema-export / oracle ===
 --- feature tests (pytest tests/test_json_schema_export.py) exit=0
 ..........                                                               [100%]
-10 passed in 0.04s
+10 passed in 0.11s
 
 --- regression tests (pytest tests/test_info_dict.py tests/test_imports.py) exit=0
 .......................................                                  [100%]
-39 passed in 0.13s
+39 passed in 0.20s
 
